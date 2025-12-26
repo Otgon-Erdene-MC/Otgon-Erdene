@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Games</title>
+    <style>
+        .main {
+            border: 4px solid #0d8a09;
+            margin: 10px;
+            padding: 20px;
+            width: 300px;
+            height: 450px;
+            display: inline-block;
+            text-align: center;
+            border-radius: 10px;
+            background: #5be0a4;
+            box-shadow: 3px 6px rgb(0, 68, 0);
+        }
+        img {
+            width: 300px;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        h1 {text-align: center;
+            font-family: 'Times New Roman',  serif; color: blue;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1> Тоглоом </h1>
+    <div id="divGames"></div>
+    <script>
+        let url = "https://jsonfakery.com/games/simple-paginate";
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                let Play = document.getElementById("divGames");
+                Play.innerHTML = ""; 
+                for (let i = 0; i < 8; i++) {
+                    let h2tag = document.createElement("div");
+                    h2tag.className = "main";
+                    h2tag.innerHTML = `<h2>${data.data[i].name}</h2>
+                        <a href="${data.data[i].url}" target="_blank">
+                            <img src="${data.data[i].background_image}" 
+                            alt="${data.data[i].name}">
+                        </a> `;
+                    Play.appendChild(h2tag);
+                }
+            })
+ 
+    </script>
+</body>
+</html>
